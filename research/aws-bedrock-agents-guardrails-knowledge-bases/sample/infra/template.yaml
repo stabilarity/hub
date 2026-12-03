@@ -1,0 +1,296 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Reliable support agent on Amazon Bedrock: Guardrail (6 safeguard types incl. contextual
+  grounding), Knowledge Base on S3 Vectors, AgentCore harness with inline-function tools.
+  Optional Agents Classic agent for accounts that already use Agents Classic.
+  WARNING: creates billable resources. Delete the stack when done.
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: global.amazon.nova-2-lite-v1:0
+    Description: Model the harness runs (cross-Region inference profile ID).
+  GroundingThreshold:
+    Type: Number
+    Default: 0.75
+    MinValue: 0
+    MaxValue: 0.99
+  CreateClassicAgent:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: Only for accounts already onboarded to Agents Classic.
+
+Conditions:
+  WithClassicAgent: !Equals [!Ref CreateClassicAgent, "true"]
+
+Resources:
+  # ---------- Knowledge Base: documents in S3, vectors in S3 Vectors ----------
+  DocsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  VectorBucket:
+    Type: AWS::S3Vectors::VectorBucket
+
+  VectorIndex:
+    Type: AWS::S3Vectors::Index
+    Properties:
+      VectorBucketName: !Ref VectorBucket
+      IndexName: support-docs
+      DataType: float32
+      Dimension: 1024
+      DistanceMetric: cosine
+      MetadataConfiguration:
+        NonFilterableMetadataKeys: [AMAZON_BEDROCK_TEXT, AMAZON_BEDROCK_METADATA]
+
+  KnowledgeBaseRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: bedrock.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: {"aws:SourceAccount": !Ref "AWS::AccountId"}
+      Policies:
+        - PolicyName: kb-access
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.titan-embed-text-v2:0
+              - Effect: Allow
+                Action: [s3:GetObject, s3:ListBucket]
+                Resource: [!GetAtt DocsBucket.Arn, !Sub "${DocsBucket.Arn}/*"]
+              - Effect: Allow
+                Action: [s3vectors:PutVectors, s3vectors:GetVectors, s3vectors:DeleteVectors,
+                         s3vectors:QueryVectors, s3vectors:GetIndex]
+                Resource: !GetAtt VectorIndex.IndexArn
+
+  KnowledgeBase:
+    Type: AWS::Bedrock::KnowledgeBase
+    Properties:
+      Name: reliable-support-kb
+      RoleArn: !GetAtt KnowledgeBaseRole.Arn
+      KnowledgeBaseConfiguration:
+        Type: VECTOR
+        VectorKnowledgeBaseConfiguration:
+          EmbeddingModelArn: !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.titan-embed-text-v2:0
+          EmbeddingModelConfiguration:
+            BedrockEmbeddingModelConfiguration: {Dimensions: 1024, EmbeddingDataType: FLOAT32}
+      StorageConfiguration:
+        Type: S3_VECTORS
+        S3VectorsConfiguration:
+          IndexArn: !GetAtt VectorIndex.IndexArn
+
+  DocsDataSource:
+    Type: AWS::Bedrock::DataSource
+    Properties:
+      Name: support-docs
+      KnowledgeBaseId: !Ref KnowledgeBase
+      DataDeletionPolicy: DELETE
+      DataSourceConfiguration:
+        Type: S3
+        S3Configuration: {BucketArn: !GetAtt DocsBucket.Arn}
+      VectorIngestionConfiguration:
+        ChunkingConfiguration:
+          ChunkingStrategy: FIXED_SIZE
+          FixedSizeChunkingConfiguration: {MaxTokens: 300, OverlapPercentage: 20}
+
+  # ---------- Guardrail: one versioned policy object used everywhere ----------
+  SupportGuardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: reliable-support-guardrail
+      BlockedInputMessaging: Sorry, I can't help with that request.
+      BlockedOutputsMessaging: Sorry, I can't provide that answer.
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: HATE, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: INSULTS, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: SEXUAL, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: VIOLENCE, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: MISCONDUCT, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: PROMPT_ATTACK, InputStrength: HIGH, OutputStrength: NONE}
+      TopicPolicyConfig:
+        TopicsConfig:
+          - Name: LegalAdvice
+            Type: DENY
+            Definition: Requests for legal opinions or advice about lawsuits, contracts or liability.
+            Examples: ["Can I sue you for the outage?"]
+      WordPolicyConfig:
+        ManagedWordListsConfig: [{Type: PROFANITY}]
+        WordsConfig: [{Text: internal-only}]
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          - {Type: EMAIL, Action: ANONYMIZE}
+          - {Type: CREDIT_DEBIT_CARD_NUMBER, Action: BLOCK}
+          - {Type: US_SOCIAL_SECURITY_NUMBER, Action: BLOCK}
+      ContextualGroundingPolicyConfig:
+        FiltersConfig:
+          - {Type: GROUNDING, Threshold: !Ref GroundingThreshold}
+          - {Type: RELEVANCE, Threshold: 0.5}
+
+  SupportGuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt SupportGuardrail.GuardrailId
+      Description: v1
+
+  # ---------- AgentCore harness: managed agent loop, client-side tools ----------
+  HarnessRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: bedrock-agentcore.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: harness-exec
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:bedrock:*::foundation-model/*
+                  - !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:*
+              - Effect: Allow
+                Action: [ecr-public:GetAuthorizationToken, sts:GetServiceBearerToken,
+                         xray:PutTraceSegments, xray:PutTelemetryRecords,
+                         xray:GetSamplingRules, xray:GetSamplingTargets]
+                Resource: "*"
+              - Effect: Allow
+                Action: [logs:CreateLogGroup, logs:DescribeLogStreams, logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/bedrock-agentcore/runtimes/*
+              - Effect: Allow
+                Action: cloudwatch:PutMetricData
+                Resource: "*"
+                Condition:
+                  StringEquals: {"cloudwatch:namespace": bedrock-agentcore}
+
+  SupportHarness:
+    Type: AWS::BedrockAgentCore::Harness
+    Properties:
+      HarnessName: reliable_support_agent
+      ExecutionRoleArn: !GetAtt HarnessRole.Arn
+      Model:
+        BedrockModelConfig: {ModelId: !Ref ModelId, Temperature: 0}
+      SystemPrompt:
+        - Text: >-
+            You are a support assistant. Always call search_kb before answering and answer
+            only from the passages it returns, citing their source. If the passages do not
+            contain the answer, say so. Open a ticket with create_ticket only when the user
+            asks for one.
+      Tools:
+        - Type: inline_function
+          Name: search_kb
+          Config:
+            InlineFunction:
+              Description: Search the support knowledge base. Always call this before answering.
+              InputSchema:
+                type: object
+                properties:
+                  query: {type: string}
+                  product: {type: string}
+                required: [query]
+        - Type: inline_function
+          Name: create_ticket
+          Config:
+            InlineFunction:
+              Description: Open a support ticket. Requires human approval.
+              InputSchema:
+                type: object
+                properties:
+                  summary: {type: string}
+                  severity: {type: string, enum: [low, medium, high]}
+                required: [summary, severity]
+      AllowedTools: ["@search_kb", "@create_ticket"]
+      MaxIterations: 6
+      TimeoutSeconds: 120
+
+  # ---------- Optional: Agents Classic (existing customers only) ----------
+  ClassicAgentRole:
+    Type: AWS::IAM::Role
+    Condition: WithClassicAgent
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: bedrock.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: agent-access
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream,
+                         bedrock:GetInferenceProfile, bedrock:Retrieve, bedrock:ApplyGuardrail]
+                Resource: "*"
+
+  ClassicAgent:
+    Type: AWS::Bedrock::Agent
+    Condition: WithClassicAgent
+    Properties:
+      AgentName: reliable-support-classic
+      AgentResourceRoleArn: !GetAtt ClassicAgentRole.Arn
+      FoundationModel: !Ref ModelId
+      AutoPrepare: true
+      IdleSessionTTLInSeconds: 600
+      Instruction: >-
+        You are a support assistant. Answer only from the knowledge base and cite sources.
+        Use create_ticket only when the user asks for a ticket.
+      GuardrailConfiguration:
+        GuardrailIdentifier: !GetAtt SupportGuardrail.GuardrailId
+        GuardrailVersion: !GetAtt SupportGuardrailVersion.Version
+      KnowledgeBases:
+        - KnowledgeBaseId: !Ref KnowledgeBase
+          Description: Product support documentation (refunds, SLAs).
+      ActionGroups:
+        - ActionGroupName: tickets
+          ActionGroupExecutor: {CustomControl: RETURN_CONTROL}
+          FunctionSchema:
+            Functions:
+              - Name: create_ticket
+                Description: Open a support ticket.
+                RequireConfirmation: ENABLED
+                Parameters:
+                  summary: {Type: string, Required: true}
+                  severity: {Type: string, Required: true}
+
+  ClassicAgentAlias:
+    Type: AWS::Bedrock::AgentAlias
+    Condition: WithClassicAgent
+    Properties:
+      AgentId: !Ref ClassicAgent
+      AgentAliasName: live
+
+Outputs:
+  DocsBucketName: {Value: !Ref DocsBucket}
+  KnowledgeBaseId: {Value: !Ref KnowledgeBase}
+  DataSourceId: {Value: !GetAtt DocsDataSource.DataSourceId}
+  GuardrailId: {Value: !GetAtt SupportGuardrail.GuardrailId}
+  GuardrailVersion: {Value: !GetAtt SupportGuardrailVersion.Version}
+  HarnessArn: {Value: !GetAtt SupportHarness.Arn}
+  ClassicAgentId:
+    Condition: WithClassicAgent
+    Value: !GetAtt ClassicAgent.AgentId
+  ClassicAgentAliasId:
+    Condition: WithClassicAgent
+    Value: !GetAtt ClassicAgentAlias.AgentAliasId

@@ -1,0 +1,25 @@
+id,taxonomy,category,name,mast_prevalence_pct,source_url
+LLM01,OWASP LLM Top 10 2025,Security,Prompt Injection,,https://genai.owasp.org/llm-top-10/
+LLM02,OWASP LLM Top 10 2025,Security,Sensitive Information Disclosure,,https://genai.owasp.org/llm-top-10/
+LLM03,OWASP LLM Top 10 2025,Security,Supply Chain,,https://genai.owasp.org/llm-top-10/
+LLM04,OWASP LLM Top 10 2025,Security,Data and Model Poisoning,,https://genai.owasp.org/llm-top-10/
+LLM05,OWASP LLM Top 10 2025,Security,Improper Output Handling,,https://genai.owasp.org/llm-top-10/
+LLM06,OWASP LLM Top 10 2025,Security,Excessive Agency,,https://genai.owasp.org/llm-top-10/
+LLM07,OWASP LLM Top 10 2025,Security,System Prompt Leakage,,https://genai.owasp.org/llm-top-10/
+LLM08,OWASP LLM Top 10 2025,Security,Vector and Embedding Weaknesses,,https://genai.owasp.org/llm-top-10/
+LLM09,OWASP LLM Top 10 2025,Security,Misinformation,,https://genai.owasp.org/llm-top-10/
+LLM10,OWASP LLM Top 10 2025,Security,Unbounded Consumption,,https://genai.owasp.org/llm-top-10/
+FM-1.1,MAST,FC1 System Design Issues,Disobey task specification,11.8,https://doi.org/10.48550/arXiv.2503.13657
+FM-1.2,MAST,FC1 System Design Issues,Disobey role specification,1.5,https://doi.org/10.48550/arXiv.2503.13657
+FM-1.3,MAST,FC1 System Design Issues,Step repetition,15.7,https://doi.org/10.48550/arXiv.2503.13657
+FM-1.4,MAST,FC1 System Design Issues,Loss of conversation history,2.8,https://doi.org/10.48550/arXiv.2503.13657
+FM-1.5,MAST,FC1 System Design Issues,Unaware of termination conditions,12.4,https://doi.org/10.48550/arXiv.2503.13657
+FM-2.1,MAST,FC2 Inter-Agent Misalignment,Conversation reset,2.2,https://doi.org/10.48550/arXiv.2503.13657
+FM-2.2,MAST,FC2 Inter-Agent Misalignment,Fail to ask for clarification,6.8,https://doi.org/10.48550/arXiv.2503.13657
+FM-2.3,MAST,FC2 Inter-Agent Misalignment,Task derailment,7.4,https://doi.org/10.48550/arXiv.2503.13657
+FM-2.4,MAST,FC2 Inter-Agent Misalignment,Information withholding,0.85,https://doi.org/10.48550/arXiv.2503.13657
+FM-2.5,MAST,FC2 Inter-Agent Misalignment,Ignored other agent's input,1.9,https://doi.org/10.48550/arXiv.2503.13657
+FM-2.6,MAST,FC2 Inter-Agent Misalignment,Reasoning-action mismatch,13.2,https://doi.org/10.48550/arXiv.2503.13657
+FM-3.1,MAST,FC3 Task Verification,Premature termination,6.2,https://doi.org/10.48550/arXiv.2503.13657
+FM-3.2,MAST,FC3 Task Verification,No or incomplete verification,8.2,https://doi.org/10.48550/arXiv.2503.13657
+FM-3.3,MAST,FC3 Task Verification,Incorrect verification,9.1,https://doi.org/10.48550/arXiv.2503.13657

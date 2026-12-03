@@ -1,0 +1,38 @@
+id,area,fact,value,unit,adjustable,source_url
+guardrail_safeguard_types,Guardrails,Safeguard types listed in the Guardrails overview,6,count,,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+content_categories,Guardrails,Content filter categories (Hate/Insults/Sexual/Violence/Misconduct/Prompt Attack),6,count,,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+grounding_threshold_max,Guardrails,Maximum grounding/relevance threshold,0.99,score,,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+grounding_source_max_chars,Guardrails,Contextual grounding max grounding source,100000,characters,,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+grounding_query_max_chars,Guardrails,Contextual grounding max query,1000,characters,,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+grounding_response_max_chars,Guardrails,Contextual grounding max response,5000,characters,,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+ar_policies_per_guardrail,Guardrails,Automated Reasoning policies per guardrail,2,count,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+ar_ga_regions,Guardrails,Regions where Automated Reasoning checks are GA,7,count,,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html
+guardrails_per_account,Guardrails,Guardrails per account,100,count,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+topics_per_guardrail,Guardrails,Denied topics per guardrail,30,count,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+versions_per_guardrail,Guardrails,Versions per guardrail,20,count,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+words_per_word_policy,Guardrails,Words per word policy,10000,count,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+applyguardrail_rps_us_east_1,Guardrails,On-demand ApplyGuardrail requests per second (us-east-1),100,req/s,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+applyguardrail_rps_other,Guardrails,On-demand ApplyGuardrail requests per second (other Regions),25,req/s,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+gr_content_tu_s,Guardrails,ApplyGuardrail content filter text units per second (Standard tier us-east-1),200,TU/s,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+gr_topic_tu_s,Guardrails,ApplyGuardrail denied topic text units per second (Standard tier us-east-1),200,TU/s,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+gr_pii_tu_s,Guardrails,ApplyGuardrail sensitive information text units per second (us-east-1),1000,TU/s,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+gr_word_tu_s,Guardrails,ApplyGuardrail word filter text units per second (us-east-1),500,TU/s,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+gr_ground_tu_s,Guardrails,ApplyGuardrail contextual grounding text units per second,106,TU/s,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+kb_vector_stores,Knowledge Bases,Vector stores documented for customer-managed KBs,8,count,,https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+kb_default_chunk_tokens,Knowledge Bases,Default chunking size,300,tokens,,https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+kb_per_account,Knowledge Bases,Knowledge bases per account (customer-managed),100,count,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+kb_data_sources,Knowledge Bases,Data sources per knowledge base,5,count,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+kb_retrieve_rps,Knowledge Bases,Retrieve requests per second,20,req/s,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+kb_rag_rps,Knowledge Bases,RetrieveAndGenerate requests per second,20,req/s,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+kb_file_mb,Knowledge Bases,Ingestion job file size with text content,50,MB,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+managed_kb_retrieve_rpm_per_kb,Managed KB,Retrieve requests per minute per managed KB,600,req/min,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+managed_kb_retrieve_rps_account,Managed KB,Retrieve requests per second per account (managed KBs),100,req/s,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+managed_kb_connectors,Managed KB,Native connectors (managed KB),7,count,,https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html
+s3v_metadata_kb,Knowledge Bases,S3 Vectors custom metadata per vector with KBs,1,KB,,https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+s3v_metadata_keys,Knowledge Bases,S3 Vectors metadata keys per vector with KBs,35,count,,https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+agent_action_groups,Agents Classic,Action groups per agent,20,count,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+agent_kbs,Agents Classic,Associated knowledge bases per agent,2,count,Yes,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+agent_instruction_chars,Agents Classic,Characters in agent instructions,20000,characters,No,https://docs.aws.amazon.com/general/latest/gr/bedrock.html
+agent_memory_days,Agents Classic,Maximum memory retention,365,days,,https://docs.aws.amazon.com/bedrock/latest/userguide/agents-memory.html
+classic_closed_date,Agents Classic,Closed to new customers from,2026-07-30,date,,https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html
+harness_regions,AgentCore,Regions where AgentCore harness is marked available (of 24 listed),16,count,,https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html

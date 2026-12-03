@@ -1,0 +1,15 @@
+id,layer,name,source_url
+GR_CONTENT,Guardrails,Content filters incl. Prompt Attack category,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html
+GR_TOPIC,Guardrails,Denied topics,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+GR_WORD,Guardrails,Word filters,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+GR_PII,Guardrails,Sensitive information filters (PII + regex),https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html
+GR_GROUND,Guardrails,Contextual grounding check (grounding + relevance),https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+GR_AR,Guardrails,Automated Reasoning checks,https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html
+KB_RAG,Knowledge Bases,Citations + metadata filtering + reranking + ACL filtering,https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+AG_SCHEMA,Agents,Typed tool schemas (OpenAPI / function details / inline function JSON Schema),https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.html
+AG_HITL,Agents,Return of control / user confirmation / inline function handoff,https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html
+AG_MEMORY,Agents,Session state and memory (Agents Classic memory / AgentCore Memory),https://docs.aws.amazon.com/bedrock/latest/userguide/agents-memory.html
+AG_LIMITS,Agents,Loop limits and tool allow-lists (maxIterations / timeoutSeconds / allowedTools),https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html
+AC_POLICY,AgentCore,Policy (Cedar / Dogwood) on Gateway tool calls,https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html
+OBS,Operations,Trace / AgentCore Observability / CloudTrail / invocation logging,https://docs.aws.amazon.com/bedrock/latest/userguide/trace-events.html
+SEC_INFRA,Platform,IAM / PrivateLink / KMS / model deployment account isolation,https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html

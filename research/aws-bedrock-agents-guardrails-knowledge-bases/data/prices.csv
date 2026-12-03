@@ -1,0 +1,24 @@
+id,item,price_usd,unit,region_or_scope,read_on,source_url
+nova2lite_in,Amazon Nova 2 Lite input tokens (global cross-Region inference),0.30,per 1M tokens,US East (N. Virginia) selector,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+nova2lite_out,Amazon Nova 2 Lite output tokens (global cross-Region inference),2.50,per 1M tokens,US East (N. Virginia) selector,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+sonnet46_in,Claude Sonnet 4.6 input tokens (global cross-Region inference),3.00,per 1M tokens,US East (N. Virginia) selector,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+sonnet46_out,Claude Sonnet 4.6 output tokens (global cross-Region inference),15.00,per 1M tokens,US East (N. Virginia) selector,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+titan_embed_v2,Amazon Titan Text Embeddings V2,0.02,per 1M tokens,US East (N. Virginia),2026-12-03,https://aws.amazon.com/bedrock/pricing/
+gr_content,Guardrails content filters (text),0.15,per 1000 text units,all tiers,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+gr_topic,Guardrails denied topics,0.15,per 1000 text units,all tiers,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+gr_pii,Guardrails sensitive information filters,0.10,per 1000 text units,,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+gr_pii_regex,Guardrails sensitive information filters (regex),0.00,per 1000 text units,,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+gr_word,Guardrails word filters,0.00,per 1000 text units,,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+gr_ground,Guardrails contextual grounding checks,0.10,per 1000 text units,,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+gr_ar,Guardrails Automated Reasoning checks,0.17,per 1000 text units per policy,,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+mkb_storage,Managed Knowledge Base index storage,5.00,per GB raw data per month,,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+mkb_retrieve,Managed Knowledge Base standard retrieval,1.00,per 1000 Retrieve calls,,2026-12-03,https://aws.amazon.com/bedrock/pricing/
+s3v_storage,S3 Vectors storage,0.06,per GB-month,pricing example 1,2026-12-03,https://aws.amazon.com/s3/pricing/
+s3v_put,S3 Vectors PUT,0.20,per GB,pricing example 1,2026-12-03,https://aws.amazon.com/s3/pricing/
+s3v_query,S3 Vectors query requests,2.50,per 1M queries,pricing example 1,2026-12-03,https://aws.amazon.com/s3/pricing/
+s3v_processed,S3 Vectors data processed (first 100K vectors),0.004,per TB,pricing example 1,2026-12-03,https://aws.amazon.com/s3/pricing/
+ac_cpu,AgentCore Runtime microVM v2 CPU (arm consumption),0.1276,per vCPU-hour,,2026-12-03,https://aws.amazon.com/bedrock/agentcore/pricing/
+ac_mem,AgentCore Runtime microVM v2 memory (arm consumption),0.0169,per GB-hour,,2026-12-03,https://aws.amazon.com/bedrock/agentcore/pricing/
+ac_stm_ingest,AgentCore short-term memory ingestion,1.00,per GB ingested,,2026-12-03,https://aws.amazon.com/bedrock/agentcore/pricing/
+ac_policy_req,AgentCore Policy authorization request,0.000025,per request,,2026-12-03,https://aws.amazon.com/bedrock/agentcore/pricing/
+ac_gateway,AgentCore Gateway API invocations,0.005,per 1000 invocations,,2026-12-03,https://aws.amazon.com/bedrock/agentcore/pricing/

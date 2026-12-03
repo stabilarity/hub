@@ -1,0 +1,664 @@
+{
+  "title": "AWS Bedrock Agents, Guardrails and Knowledge Bases: a source-coded reliability analysis",
+  "method": "documentation analysis (no AWS account calls) + offline-verified sample project",
+  "docs_read_on": "2026-12-03",
+  "coverage": {
+    "n_failure_modes": 24,
+    "n_controls": 14,
+    "n_coded_cells": 38,
+    "overall_level_by_mode": {
+      "LLM01": "partial",
+      "LLM02": "full",
+      "LLM03": "partial",
+      "LLM04": "app",
+      "LLM05": "partial",
+      "LLM06": "full",
+      "LLM07": "partial",
+      "LLM08": "partial",
+      "LLM09": "full",
+      "LLM10": "partial",
+      "FM-1.1": "partial",
+      "FM-1.2": "partial",
+      "FM-1.3": "partial",
+      "FM-1.4": "partial",
+      "FM-1.5": "partial",
+      "FM-2.1": "partial",
+      "FM-2.2": "partial",
+      "FM-2.3": "partial",
+      "FM-2.4": "none",
+      "FM-2.5": "none",
+      "FM-2.6": "app",
+      "FM-3.1": "app",
+      "FM-3.2": "partial",
+      "FM-3.3": "partial"
+    },
+    "counts_all": {
+      "full": 3,
+      "partial": 16,
+      "app": 3,
+      "none": 2
+    },
+    "counts_owasp": {
+      "full": 3,
+      "partial": 6,
+      "app": 1,
+      "none": 0
+    },
+    "counts_mast": {
+      "full": 0,
+      "partial": 10,
+      "app": 2,
+      "none": 2
+    },
+    "share_all_pct": {
+      "full": 12.5,
+      "partial": 66.7,
+      "app": 12.5,
+      "none": 8.3
+    },
+    "at_least_partial_all": 19,
+    "at_least_partial_owasp": 9,
+    "at_least_partial_mast": 10,
+    "mast_prevalence_sum_pct_as_published": 100.05,
+    "mast_prevalence_weighted_pct": {
+      "full": 0.0,
+      "partial": 77.9,
+      "app": 19.4,
+      "none": 2.7
+    },
+    "mast_prevalence_weighted_at_least_partial_pct": 77.9,
+    "control_breadth_full_or_partial": {
+      "GR_CONTENT": 3,
+      "GR_TOPIC": 2,
+      "GR_WORD": 0,
+      "GR_PII": 1,
+      "GR_GROUND": 3,
+      "GR_AR": 4,
+      "KB_RAG": 3,
+      "AG_SCHEMA": 1,
+      "AG_HITL": 3,
+      "AG_MEMORY": 2,
+      "AG_LIMITS": 4,
+      "AC_POLICY": 3,
+      "OBS": 0,
+      "SEC_INFRA": 3
+    },
+    "full_modes": [
+      "LLM02",
+      "LLM06",
+      "LLM09"
+    ],
+    "none_modes": [
+      "FM-2.4",
+      "FM-2.5"
+    ],
+    "app_modes": [
+      "LLM04",
+      "FM-2.6",
+      "FM-3.1"
+    ],
+    "cells_by_level": {
+      "full": 5,
+      "partial": 27,
+      "app": 6
+    }
+  },
+  "scenario_fit": {
+    "fit": {
+      "regulated_rag": {
+        "bedrock": {
+          "fit_pct": 88.9,
+          "hard_blockers": []
+        },
+        "oss": {
+          "fit_pct": 52.8,
+          "hard_blockers": []
+        },
+        "winner": "bedrock",
+        "margin_pts": 36.1,
+        "name": "Regulated RAG assistant"
+      },
+      "internal_tool_agent": {
+        "bedrock": {
+          "fit_pct": 90.0,
+          "hard_blockers": []
+        },
+        "oss": {
+          "fit_pct": 53.3,
+          "hard_blockers": []
+        },
+        "winner": "bedrock",
+        "margin_pts": 36.7,
+        "name": "Internal tool-calling agent"
+      },
+      "multi_agent_supervisor": {
+        "bedrock": {
+          "fit_pct": 79.2,
+          "hard_blockers": []
+        },
+        "oss": {
+          "fit_pct": 66.7,
+          "hard_blockers": []
+        },
+        "winner": "bedrock",
+        "margin_pts": 12.5,
+        "name": "Multi-agent supervisor system"
+      },
+      "high_qps": {
+        "bedrock": {
+          "fit_pct": 77.8,
+          "hard_blockers": []
+        },
+        "oss": {
+          "fit_pct": 66.7,
+          "hard_blockers": []
+        },
+        "winner": "bedrock",
+        "margin_pts": 11.1,
+        "name": "High-QPS low-latency app"
+      },
+      "air_gapped": {
+        "bedrock": {
+          "fit_pct": 69.2,
+          "hard_blockers": [
+            "air_gap"
+          ]
+        },
+        "oss": {
+          "fit_pct": 65.4,
+          "hard_blockers": []
+        },
+        "winner": "oss",
+        "margin_pts": 3.8,
+        "name": "Air-gapped / on-premises"
+      },
+      "multi_cloud": {
+        "bedrock": {
+          "fit_pct": 77.3,
+          "hard_blockers": []
+        },
+        "oss": {
+          "fit_pct": 68.2,
+          "hard_blockers": []
+        },
+        "winner": "bedrock",
+        "margin_pts": 9.1,
+        "name": "Multi-cloud portability"
+      }
+    },
+    "sensitivity": {
+      "weight_perturbations": 103,
+      "winner_flips": 5,
+      "flipped": [
+        "high_qps:air_gap+1->tie",
+        "high_qps:ops_effort-1->tie",
+        "air_gapped:air_gap-1->bedrock",
+        "multi_cloud:air_gap+1->tie",
+        "multi_cloud:ops_effort-1->tie"
+      ]
+    },
+    "capability_totals": {
+      "bedrock": 15,
+      "oss": 13,
+      "max": 20
+    }
+  },
+  "cost_model": {
+    "region": "us-east-1 price selector (global cross-Region inference for models)",
+    "prices_read_on": "2026-12-03",
+    "tokens_per_request": {
+      "input": 3140,
+      "output": 290
+    },
+    "text_units_per_request": {
+      "input_check_per_policy": 1,
+      "output_check_per_policy": 1,
+      "grounding": 8
+    },
+    "per_request_usd": {
+      "guardrails": 0.0016,
+      "guardrails_grounding_only": 0.0008,
+      "retrieval_s3_vectors": 4e-06,
+      "retrieval_managed_kb": 0.001,
+      "agentcore_runtime": 0.000151,
+      "model_nova2lite": 0.001667,
+      "model_sonnet46": 0.01377
+    },
+    "s3_vectors_storage_usd_month": 0.0036,
+    "managed_kb_storage_usd_month": 0.25,
+    "monthly": [
+      {
+        "model": "Amazon Nova 2 Lite",
+        "requests_per_day": 1000,
+        "requests_per_month": 30000,
+        "components_usd": {
+          "model": 50.01,
+          "guardrails": 48.0,
+          "retrieval": 0.11,
+          "agentcore_runtime": 4.54
+        },
+        "total_usd_month": 102.66,
+        "guardrails_share_pct": 46.8,
+        "grounding_share_of_guardrails_pct": 50.0,
+        "cost_per_1000_requests_usd": 3.422,
+        "managed_kb_alternative_total_usd_month": 132.8
+      },
+      {
+        "model": "Amazon Nova 2 Lite",
+        "requests_per_day": 10000,
+        "requests_per_month": 300000,
+        "components_usd": {
+          "model": 500.1,
+          "guardrails": 480.0,
+          "retrieval": 1.11,
+          "agentcore_runtime": 45.39
+        },
+        "total_usd_month": 1026.6,
+        "guardrails_share_pct": 46.8,
+        "grounding_share_of_guardrails_pct": 50.0,
+        "cost_per_1000_requests_usd": 3.422,
+        "managed_kb_alternative_total_usd_month": 1325.74
+      },
+      {
+        "model": "Amazon Nova 2 Lite",
+        "requests_per_day": 100000,
+        "requests_per_month": 3000000,
+        "components_usd": {
+          "model": 5001.0,
+          "guardrails": 4800.0,
+          "retrieval": 11.03,
+          "agentcore_runtime": 453.92
+        },
+        "total_usd_month": 10265.94,
+        "guardrails_share_pct": 46.8,
+        "grounding_share_of_guardrails_pct": 50.0,
+        "cost_per_1000_requests_usd": 3.422,
+        "managed_kb_alternative_total_usd_month": 13255.17
+      },
+      {
+        "model": "Claude Sonnet 4.6",
+        "requests_per_day": 1000,
+        "requests_per_month": 30000,
+        "components_usd": {
+          "model": 413.1,
+          "guardrails": 48.0,
+          "retrieval": 0.11,
+          "agentcore_runtime": 4.54
+        },
+        "total_usd_month": 465.75,
+        "guardrails_share_pct": 10.3,
+        "grounding_share_of_guardrails_pct": 50.0,
+        "cost_per_1000_requests_usd": 15.525,
+        "managed_kb_alternative_total_usd_month": 495.89
+      },
+      {
+        "model": "Claude Sonnet 4.6",
+        "requests_per_day": 10000,
+        "requests_per_month": 300000,
+        "components_usd": {
+          "model": 4131.0,
+          "guardrails": 480.0,
+          "retrieval": 1.11,
+          "agentcore_runtime": 45.39
+        },
+        "total_usd_month": 4657.5,
+        "guardrails_share_pct": 10.3,
+        "grounding_share_of_guardrails_pct": 50.0,
+        "cost_per_1000_requests_usd": 15.525,
+        "managed_kb_alternative_total_usd_month": 4956.64
+      },
+      {
+        "model": "Claude Sonnet 4.6",
+        "requests_per_day": 100000,
+        "requests_per_month": 3000000,
+        "components_usd": {
+          "model": 41310.0,
+          "guardrails": 4800.0,
+          "retrieval": 11.03,
+          "agentcore_runtime": 453.92
+        },
+        "total_usd_month": 46574.94,
+        "guardrails_share_pct": 10.3,
+        "grounding_share_of_guardrails_pct": 50.0,
+        "cost_per_1000_requests_usd": 15.525,
+        "managed_kb_alternative_total_usd_month": 49564.17
+      }
+    ],
+    "variants_per_1000_requests": [
+      {
+        "label": "Nova 2 Lite\nKB on S3 Vectors",
+        "per_1000_usd": {
+          "model": 1.667,
+          "guardrails": 1.6,
+          "agentcore_runtime": 0.151,
+          "retrieval": 0.004
+        },
+        "total_per_1000_usd": 3.422,
+        "guardrails_share_pct": 46.8
+      },
+      {
+        "label": "Nova 2 Lite\nManaged KB",
+        "per_1000_usd": {
+          "model": 1.667,
+          "guardrails": 1.6,
+          "agentcore_runtime": 0.151,
+          "retrieval": 1.0
+        },
+        "total_per_1000_usd": 4.418,
+        "guardrails_share_pct": 36.2
+      },
+      {
+        "label": "Claude Sonnet 4.6\nKB on S3 Vectors",
+        "per_1000_usd": {
+          "model": 13.77,
+          "guardrails": 1.6,
+          "agentcore_runtime": 0.151,
+          "retrieval": 0.004
+        },
+        "total_per_1000_usd": 15.525,
+        "guardrails_share_pct": 10.3
+      },
+      {
+        "label": "Claude Sonnet 4.6\nManaged KB",
+        "per_1000_usd": {
+          "model": 13.77,
+          "guardrails": 1.6,
+          "agentcore_runtime": 0.151,
+          "retrieval": 1.0
+        },
+        "total_per_1000_usd": 16.521,
+        "guardrails_share_pct": 9.7
+      }
+    ]
+  },
+  "throughput": {
+    "default_quota_ceilings_req_per_s": {
+      "Managed KB Retrieve per KB": 10.0,
+      "Contextual grounding text units": 13.25,
+      "KB Retrieve (customer-managed KB)": 20.0,
+      "ApplyGuardrail requests (2 per request)": 50.0,
+      "Content filter text units": 100.0,
+      "Denied topic text units": 100.0,
+      "Sensitive information text units": 500.0
+    },
+    "adjustable": {
+      "Managed KB Retrieve per KB": "Yes",
+      "Contextual grounding text units": "Yes",
+      "KB Retrieve (customer-managed KB)": "No",
+      "ApplyGuardrail requests (2 per request)": "Yes",
+      "Content filter text units": "Yes",
+      "Denied topic text units": "Yes",
+      "Sensitive information text units": "Yes"
+    },
+    "binding_constraint": "Contextual grounding text units",
+    "binding_req_per_s": 13.25,
+    "binding_req_per_day": 1144800,
+    "max_avg_req_per_day_at_peak_to_avg": 114480,
+    "peak_to_average_assumed": 10,
+    "first_non_adjustable": "KB Retrieve (customer-managed KB)",
+    "managed_kb_alternative_ceiling_req_per_s": 10.0,
+    "note": "binding constraint computed over the sample's own components (customer-managed KB on S3 Vectors)"
+  },
+  "platform_facts": {
+    "guardrail_safeguard_types": {
+      "value": "6",
+      "unit": "count",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+    },
+    "content_categories": {
+      "value": "6",
+      "unit": "count",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+    },
+    "grounding_threshold_max": {
+      "value": "0.99",
+      "unit": "score",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+    },
+    "grounding_source_max_chars": {
+      "value": "100000",
+      "unit": "characters",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+    },
+    "grounding_query_max_chars": {
+      "value": "1000",
+      "unit": "characters",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+    },
+    "grounding_response_max_chars": {
+      "value": "5000",
+      "unit": "characters",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+    },
+    "ar_policies_per_guardrail": {
+      "value": "2",
+      "unit": "count",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "ar_ga_regions": {
+      "value": "7",
+      "unit": "count",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"
+    },
+    "guardrails_per_account": {
+      "value": "100",
+      "unit": "count",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "topics_per_guardrail": {
+      "value": "30",
+      "unit": "count",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "versions_per_guardrail": {
+      "value": "20",
+      "unit": "count",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "words_per_word_policy": {
+      "value": "10000",
+      "unit": "count",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "applyguardrail_rps_us_east_1": {
+      "value": "100",
+      "unit": "req/s",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "applyguardrail_rps_other": {
+      "value": "25",
+      "unit": "req/s",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "gr_content_tu_s": {
+      "value": "200",
+      "unit": "TU/s",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "gr_topic_tu_s": {
+      "value": "200",
+      "unit": "TU/s",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "gr_pii_tu_s": {
+      "value": "1000",
+      "unit": "TU/s",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "gr_word_tu_s": {
+      "value": "500",
+      "unit": "TU/s",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "gr_ground_tu_s": {
+      "value": "106",
+      "unit": "TU/s",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "kb_vector_stores": {
+      "value": "8",
+      "unit": "count",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+    },
+    "kb_default_chunk_tokens": {
+      "value": "300",
+      "unit": "tokens",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html"
+    },
+    "kb_per_account": {
+      "value": "100",
+      "unit": "count",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "kb_data_sources": {
+      "value": "5",
+      "unit": "count",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "kb_retrieve_rps": {
+      "value": "20",
+      "unit": "req/s",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "kb_rag_rps": {
+      "value": "20",
+      "unit": "req/s",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "kb_file_mb": {
+      "value": "50",
+      "unit": "MB",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "managed_kb_retrieve_rpm_per_kb": {
+      "value": "600",
+      "unit": "req/min",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "managed_kb_retrieve_rps_account": {
+      "value": "100",
+      "unit": "req/s",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "managed_kb_connectors": {
+      "value": "7",
+      "unit": "count",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html"
+    },
+    "s3v_metadata_kb": {
+      "value": "1",
+      "unit": "KB",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+    },
+    "s3v_metadata_keys": {
+      "value": "35",
+      "unit": "count",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+    },
+    "agent_action_groups": {
+      "value": "20",
+      "unit": "count",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "agent_kbs": {
+      "value": "2",
+      "unit": "count",
+      "adjustable": "Yes",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "agent_instruction_chars": {
+      "value": "20000",
+      "unit": "characters",
+      "adjustable": "No",
+      "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    "agent_memory_days": {
+      "value": "365",
+      "unit": "days",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-memory.html"
+    },
+    "classic_closed_date": {
+      "value": "2026-07-30",
+      "unit": "date",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+    },
+    "harness_regions": {
+      "value": "16",
+      "unit": "count",
+      "adjustable": "",
+      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html"
+    }
+  },
+  "offline_verification": {
+    "boto3": "1.44.18",
+    "botocore": "1.44.18",
+    "python": "3.12.3",
+    "pytest_exit_status": 0,
+    "tests": {
+      "passed": 20
+    },
+    "validated_operations": {
+      "bedrock-agent-runtime:InvokeAgent": 2,
+      "bedrock-agent-runtime:Retrieve": 3,
+      "bedrock-agent-runtime:RetrieveAndGenerate": 3,
+      "bedrock-agentcore:InvokeHarness": 7,
+      "bedrock-runtime:ApplyGuardrail": 12
+    },
+    "stream_events_validated": 33,
+    "enum_values_checked": 128,
+    "validation_layers": [
+      "botocore ParamValidator on every request (types, required, unknown keys, min/max)",
+      "Stubber output-shape validation on every canned response",
+      "ParamValidator on every canned event-stream event",
+      "strict enum membership on requests, responses and events (harness)"
+    ],
+    "cfn_lint": {
+      "available": true,
+      "version": "cfn-lint 1.61.0",
+      "exit_code": 4,
+      "errors": 0,
+      "warnings": 2,
+      "warning_rules": [
+        "W3697"
+      ],
+      "warning_messages": [
+        "Resource type 'AWS::Bedrock::Agent' is from a service in maintenance mode since 2026-06-30. Consider migrating to an alternative",
+        "Resource type 'AWS::Bedrock::AgentAlias' is from a service in maintenance mode since 2026-06-30. Consider migrating to an alternative"
+      ]
+    }
+  }
+}

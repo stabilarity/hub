@@ -1,0 +1,38 @@
+{
+  "boto3": "1.44.18",
+  "botocore": "1.44.18",
+  "python": "3.12.3",
+  "pytest_exit_status": 0,
+  "tests": {
+    "passed": 20
+  },
+  "validated_operations": {
+    "bedrock-agent-runtime:InvokeAgent": 2,
+    "bedrock-agent-runtime:Retrieve": 3,
+    "bedrock-agent-runtime:RetrieveAndGenerate": 3,
+    "bedrock-agentcore:InvokeHarness": 7,
+    "bedrock-runtime:ApplyGuardrail": 12
+  },
+  "stream_events_validated": 33,
+  "enum_values_checked": 128,
+  "validation_layers": [
+    "botocore ParamValidator on every request (types, required, unknown keys, min/max)",
+    "Stubber output-shape validation on every canned response",
+    "ParamValidator on every canned event-stream event",
+    "strict enum membership on requests, responses and events (harness)"
+  ],
+  "cfn_lint": {
+    "available": true,
+    "version": "cfn-lint 1.61.0",
+    "exit_code": 4,
+    "errors": 0,
+    "warnings": 2,
+    "warning_rules": [
+      "W3697"
+    ],
+    "warning_messages": [
+      "Resource type 'AWS::Bedrock::Agent' is from a service in maintenance mode since 2026-06-30. Consider migrating to an alternative",
+      "Resource type 'AWS::Bedrock::AgentAlias' is from a service in maintenance mode since 2026-06-30. Consider migrating to an alternative"
+    ]
+  }
+}
